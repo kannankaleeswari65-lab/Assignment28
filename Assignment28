@@ -1,0 +1,42 @@
+package seleniumpgrt;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.List;
+
+public class WebTableExample {
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.get("https://vinothqaacademy.com/webtable/");
+
+            List<WebElement> rows = driver.findElements(By.xpath("//table//tr"));
+
+       for (int i = 0; i < rows.size(); i++) {
+
+             List<WebElement> cols = rows.get(i).findElements(By.tagName("td"));
+
+            	 if (cols.size() == 0) {
+                cols = rows.get(i).findElements(By.tagName("th"));
+            }
+
+             for (WebElement col : cols) {
+                System.out.print(col.getText() + "    ");
+            }
+
+            System.out.println();
+        }
+
+        driver.quit();
+    }
+}
+
+	
+	
+
+	
+
+
